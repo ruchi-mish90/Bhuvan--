@@ -7,21 +7,37 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+
+# Local configs
 *.local
 
 # Environment variables (contains live Supabase keys — never commit)
 .env
 .env.local
 .env.*.local
+!.env.example
+
+# Coverage reports
+coverage/
+*.lcov
+
+# Cache
+.cache/
+.eslintcache
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
