@@ -1,0 +1,16 @@
+# Environment variables (contains live Supabase/DB secrets — never commit)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Misc
+.DS_Store
+*.log
+.pytest_cache/

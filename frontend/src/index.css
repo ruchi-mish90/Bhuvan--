@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply border-glass-border; }
+  body {
+    background-color: #060912;
+    background-image:
+      linear-gradient(rgba(0,217,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,217,255,0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-attachment: fixed;
+  }
+  ::selection { background: #FF6B35; color: #060912; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #0A0F1A; }
+  ::-webkit-scrollbar-thumb { background: #1C2636; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #263248; }
+  :focus-visible { outline: 2px solid #00D9FF; outline-offset: 2px; }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-void-700/60 backdrop-blur-xl border border-glass-border relative;
+  }
+  .hud-corners::before, .hud-corners::after {
+    content: '';
+    position: absolute;
+    width: 14px; height: 14px;
+    border-color: theme('colors.telemetry.DEFAULT');
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+  .hud-corners::before {
+    top: -1px; left: -1px;
+    border-top: 2px solid; border-left: 2px solid;
+  }
+  .hud-corners::after {
+    bottom: -1px; right: -1px;
+    border-bottom: 2px solid; border-right: 2px solid;
+  }
+  .hud-corners:hover::before, .hud-corners:hover::after { opacity: 1; }
+
+  .label-eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-telemetry/80;
+  }
+  .text-gradient-signal {
+    background: linear-gradient(90deg, #FF6B35, #FBBF24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

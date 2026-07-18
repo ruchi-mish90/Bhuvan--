@@ -1,0 +1,44 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "frontend/**"
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "frontend/**"
+
+defaults:
+  run:
+    working-directory: frontend
+
+jobs:
+  lint-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        # Using `npm install` rather than `npm ci`: package.json has been
+        # updated several times without a matching lockfile regeneration
+        # (no network access in the environment those edits were made in).
+        # Run `npm install` locally once and commit the refreshed
+        # package-lock.json to switch this back to the stricter `npm ci`.
+        run: npm install
+      - name: Lint
+        run: npm run lint
+      - name: Type-check + build
+        run: npm run build
+        env:
+          # Dummy values so the build doesn't fail on missing env vars;
+          # this only checks that the app compiles, not live integrations.
+          VITE_API_BASE_URL: http://localhost:8000/api
+          VITE_WS_URL: ws://localhost:8000/ws
+          VITE_SUPABASE_URL: https://ci-placeholder.supabase.co
+          VITE_SUPABASE_ANON_KEY: ci-placeholder-key
